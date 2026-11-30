@@ -10,7 +10,7 @@ if(!core)throw Error('VOICE_TEST_DSH_CORE required')
 const requireBoot=createRequire(pathToFileURL(join(core,'packages/boot/app-boot/package.json')))
 const {Context}=await import(pathToFileURL(requireBoot.resolve('@deepseek-ai/cordis')))
 const load=path=>import(pathToFileURL(join(core,'packages',path,'lib/index.js')))
-const [llm,store,registry,system,tools,executor,agents,loop]=await Promise.all([load('llm/llm'),load('core/session'),load('session/session-projection'),load('core/system-prompt'),load('core/tools'),load('core/tool-executor-native'),load('core/agent'),load('core/agent-loop')])
+const [llm,store,registry,system,tools,executor,agents,loop]=await Promise.all([load('llm/llm'),load('core/session'),load('session/session-projection'),load('core/system-prompt'),load('core/tools'),load('core/tool-registry-native'),load('core/agent'),load('core/agent-loop')])
 const chart={title:'季度销量',nodes:[{kind:'text',x:0,y:0,width:400,height:80,text:'第一季度',fontSize:28}]}
 test('real DSH model invokes canvas and sees persistent state on its next request',{timeout:10000},async()=>{
  class Adapter extends llm.LlmAdapter{

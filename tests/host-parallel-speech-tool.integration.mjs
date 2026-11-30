@@ -14,7 +14,7 @@ const {Context}=await import(pathToFileURL(requireBoot.resolve('@deepseek-ai/cor
 const load=path=>import(pathToFileURL(join(core,'packages',path,'lib/index.js')))
 const [llm,store,registry,system,tools,executor,agents,loop]=await Promise.all([
  load('llm/llm'),load('core/session'),load('session/session-projection'),load('core/system-prompt'),
- load('core/tools'),load('core/tool-executor-native'),load('core/agent'),load('core/agent-loop'),
+ load('core/tools'),load('core/tool-registry-native'),load('core/agent'),load('core/agent-loop'),
 ])
 
 test('native tool finishes and next model step runs while previous audio has not ended',{timeout:10000},async()=>{

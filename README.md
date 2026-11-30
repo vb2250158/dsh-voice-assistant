@@ -137,7 +137,7 @@ DSH 负责人可在受信任的本机启动环境中提供 `DSH_VOICE_RESIDENT_E
 
 0.1.32 将语音转写词典接入共享设置，迁移旧热词并保留用户配置。自定义识别按当前服务能力使用词条。DSH 原生识别仍遵循官方参数，面板会标明词典是否可用。
 
-0.1.31 的受测目标为 DSH Core `0.2.3-alpha.2` 源码 Web、Windows x64、Node `24.22.3`、pnpm `11.28.5`、Cordis `4.2.0-alpha.1` 与 Schemastery `3.20.0-alpha.1`。保留原有 Core `0.2.2-rc.1` 与 `0.2.2-rc.5` 的依赖声明，供现有安装恢复。运行 `npm run test:peers` 前设置 `VOICE_TEST_DSH_CORE` 和 `VOICE_TEST_PET_ROOT`，检查当前 Core 和两包的依赖声明。
+0.1.39 的受测目标为 DSH Core `0.2.3-alpha.3` 源码 Web、Windows x64、Node `24.22.3`、pnpm `11.28.5`、Cordis `4.2.0-alpha.2` 与 Schemastery `3.20.0-alpha.2`。保留原有 Core `0.2.2-rc.1` 、`0.2.2-rc.5` 与 `0.2.3-alpha.2` 的依赖声明，供现有安装恢复。运行 `npm run test:peers` 前设置 `VOICE_TEST_DSH_CORE` 和 `VOICE_TEST_PET_ROOT`，检查当前 Core 和两包的依赖声明。
 
 0.1.21 将语音识别实际返回的估计值关联到对应的原生用户消息，写入会话的模型上下文并在后续轮次与会话恢复时保留。聊天气泡继续显示原始转写；识别结果是针对该句的估计，不是确定身份。未返回的字段不会补造，音频、请求头、密钥与日志标识不会进入模型上下文。
 
