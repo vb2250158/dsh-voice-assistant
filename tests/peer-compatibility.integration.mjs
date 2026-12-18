@@ -24,16 +24,18 @@ test('assistant and pet peers accept the actual Core prereleases without global 
   for (const name of ['cordis', 'schemastery']) {
     const pkg = read(join(core, 'vendor', name, 'package.json')); versions.set(pkg.name, pkg.version)
   }
+  const requireUi = createRequire(join(core, 'packages/client/ui-primitives/package.json'))
+  for (const name of ['react', 'react-dom']) versions.set(name, requireUi(name + '/package.json').version)
+  assert.deepEqual(Object.keys(nestedPet.peerDependencies).sort(), Object.keys(pet.peerDependencies).sort(),
+    'Pet package and runtime must declare the same peers')
   assert.equal(semver.satisfies('0.2.2-rc.1', '>=0.2.1-alpha.1 <0.3.0'), false, 'old range is a negative control')
   let checked = 0, common = 0
   for (const pkg of [assistant, pet, nestedPet]) for (const [name, range] of Object.entries(pkg.peerDependencies)) {
-    if (!name.startsWith('@deepseek-ai/')) continue
     assert.ok(versions.has(name), name + ' must come from the selected Core')
     assert.ok(semver.satisfies(versions.get(name), range), pkg.name + ': ' + name + ' rejects actual Core ' + versions.get(name) + ' with ' + range)
     checked++
   }
   for (const [name, range] of Object.entries(pet.peerDependencies)) {
-    assert.equal(nestedPet.peerDependencies[name], range, 'root/nested peer declarations must agree')
     if (!name.startsWith('@deepseek-ai/') || !assistant.peerDependencies[name]) continue
     assert.ok(semver.intersects(range, assistant.peerDependencies[name]), name + ' has no common admissible host')
     common++
