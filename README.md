@@ -12,7 +12,7 @@ DSH 原生会话负责模型、工具、权限和聊天记录；共用 SDK 负�
 
 ## 0.1.43
 
-语音助手新增 DSH 0.3.0-rc.4 安装支持。
+语音助手新增 DSH 0.4.0-alpha.1 安装支持。
 
 The voice assistant now accepts DSH 0.3.0-rc.4.
 
@@ -20,7 +20,7 @@ The voice assistant now accepts DSH 0.3.0-rc.4.
 
 新增 DSH 0.3.0-rc.3、Cordis 4.2.1 和 Schemastery 3.20.1 的安装声明，保留已支持的版本。
 
-Support DSH 0.3.0-rc.3, Cordis 4.2.1 and Schemastery 3.20.1 alongside earlier supported versions.
+Support DSH 0.3.0-rc.3, Cordis 4.2.2-alpha.1 and Schemastery 3.20.1 alongside earlier supported versions.
 
 ## 0.1.41
 
