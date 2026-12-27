@@ -10,7 +10,7 @@ if(!core)throw Error('VOICE_TEST_DSH_CORE required')
 const requireBoot=createRequire(pathToFileURL(join(core,'packages/boot/app-boot/package.json')))
 const {Context}=await import(pathToFileURL(requireBoot.resolve('@deepseek-ai/cordis')))
 const load=path=>import(pathToFileURL(join(core,'packages',path,'lib/index.js')))
-const [llm,store,registry,system,tools,executor,agents,loop]=await Promise.all([load('llm/llm'),load('core/session'),load('session/session-projection'),load('core/system-prompt'),load('core/tools'),load('core/tool-registry-native'),load('core/agent'),load('core/agent-loop')])
+const [llm,session,store,sessionData,registry,system,tools,executor,agents,loop]=await Promise.all([load('llm/llm'),load('core/session'),load('core/session-store'),load('session/session-data-persisted'),load('session/session-projection'),load('core/system-prompt'),load('core/tools'),load('core/tool-registry-native'),load('core/agent'),load('core/agent-loop')])
 const chart={title:'季度销量',nodes:[{kind:'text',x:0,y:0,width:400,height:80,text:'第一季度',fontSize:28}]}
 test('real DSH model invokes canvas and sees persistent state on its next request',{timeout:10000},async()=>{
  class Adapter extends llm.LlmAdapter{
@@ -24,10 +24,10 @@ test('real DSH model invokes canvas and sees persistent state on its next reques
  }
  const ctx=new Context(),adapter=new Adapter();let native,handle
  try{
-  for(const plugin of [llm.default,store.default,registry.default,system.default,tools.default,executor,agents.default])await ctx.plugin(plugin)
+  for(const plugin of [llm.default,store.default,sessionData.default,registry.default,system.default,tools.default,executor,agents.default])await ctx.plugin(plugin)
   await ctx.plugin(loop.default,{agents:[]});ctx.llm.registerAdapter(['mock'],adapter)
   await ctx.plugin({inject:['sessionProjections'],async apply(owner){handle=await owner.sessionProjections.register(canvasProjection)}})
-  const agent=await ctx.agentLoop.create(store.SessionId('canvas-integration'),{provider:'mock',model:'mock'})
+  const { agent } = await ctx.agents.create({ sessionId: session.SessionId('canvas-integration'), agentOptions: { provider: 'mock', model: 'mock' } })
   const controller={async resolveAgent(){return{agent}},async prompt(request){agent.followup(llm.createUserMessage({content:request.content,source:{kind:'user',rpcId:request.requestId}}));return{accepted:true}}}
   native=createNativeSession({on:ctx.on.bind(ctx),sessionController:controller},{settings:()=>({persona:'Assistant'}),binding:{get:()=>({sessionId:agent.id})},canvasContext:handle,defineTool:tools.defineTool,installNativeCanvas})
   const idle=new Promise(resolve=>{const off=ctx.on('agent/status',({agent:subject,status})=>{if(subject===agent&&status==='idle'){off();resolve()}})})

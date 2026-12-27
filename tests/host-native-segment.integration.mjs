@@ -34,7 +34,7 @@ test('real native tool stream seals spoken text before tool execution and resume
     for(const plugin of [llm.default,store.default,sessionData.default,registry.default,system.default,tools.default,executor,agents.default])await ctx.plugin(plugin)
     await ctx.plugin(loop.default,{agents:[]});ctx.llm.registerAdapter(['mock'],adapter)
     ctx.tools.register(tools.defineTool({name:'echo',description:'test tool',parameters:{},output:{schema:{type:'json'},render:(_args,value)=>[{type:'text',text:JSON.stringify(value)}]},async execute(){events.push('tool');return {ok:true}}}))
-    const agent=await ctx.agentLoop.create(session.SessionId('native-segment-test'),{provider:'mock',model:'mock'})
+    const { agent } = await ctx.agents.create({ sessionId: session.SessionId('native-segment-test'), agentOptions: { provider: 'mock', model: 'mock' } })
     const controller={async resolveAgent(){return{agent}},async prompt(request){agent.followup(llm.createUserMessage({content:request.content,source:{kind:'user',rpcId:request.requestId}}));return{accepted:true}}}
     native=createNativeSession({on:ctx.on.bind(ctx),sessionController:controller},{settings:()=>({persona:'Assistant'}),binding:{get:()=>({sessionId:agent.id})}})
     const voice={beginResponse(){let buffered=false;return{append(text){events.push(text);buffered=true},finishSpeechSegment(){if(buffered){events.push('segment');buffered=false}},finish(){events.push('finish')}}},interruptSpeech(){events.push('interrupt')}}
