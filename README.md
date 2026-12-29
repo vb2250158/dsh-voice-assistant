@@ -10,6 +10,11 @@ DSH 原生会话负责模型、工具、权限和聊天记录；共用 SDK 负�
 
 桌宠适配支持 `dsh-pet 0.4.5-fork.3` 的显示租约协议。安装兼容版本后，在设置中选择具体桌宠，并分别控制气泡和动画；右键“开始聊天”打开同一个助手 GUI，不启动第二个会话或语音循环。未加载兼容服务时设置保持不可用，显示已加载版本或缺失原因。桌宠候选的发布、安装和视觉验收状态另见验收记录。
 
+## 0.1.47
+
+- 安装清单增加 DSH 0.4.1-alpha.1、Cordis 4.3.1-alpha.1、Schemastery 3.21.1-alpha.1，保留既有版本范围。
+- The manifest adds DSH 0.4.1-alpha.1, Cordis 4.3.1-alpha.1 and Schemastery 3.21.1-alpha.1 alongside prior versions.
+
 ## 0.1.46
 
 安装清单增加对 DSH 0.4.0-alpha.2、0.4.0-rc.1，Cordis 4.2.2-alpha.4、4.3.0，以及 Schemastery 3.20.2-alpha.4、3.21.0 的支持，原有版本范围保持不变。真实宿主语音测试通过 DSH 当前的 Agent 注册表创建会话，验证语音分段和工具执行顺序。
